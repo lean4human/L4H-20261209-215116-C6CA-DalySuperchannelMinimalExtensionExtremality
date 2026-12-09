@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one remains admissible. Fin n uses a zero-based basis, which gives the same matrix algebra as the paper’s one-based indexing.",
+      "clause": "channel-span",
+      "conclusion": "The resulting submodules are the domain and codomain of the restricted superchannel in wishpool_target_prop.",
+      "definitions": "SCPTP is a complex Submodule.span of maps that preserve positivity at every matrix amplification and preserve trace on every input matrix.",
+      "dependencies": "Uses the input/output MatrixMap abbreviation, the tensor amplification in IsCP and the ordinary matrix trace.",
+      "hypotheses": "Complete positivity and trace preservation are both required of each generating map. General members of the span are arbitrary complex linear combinations.",
+      "nonvacuity": "For any positive input and output sizes the depolarizing map supplies a CPTP generator. The span also contains zero by linearity.",
+      "quantifiers": "The outer statement binds four positive natural dimensions, and each channel uses finite complex matrix algebras of the indicated input and output sizes.",
+      "scope_and_credit": "This is Daly’s definition 3.1 on page 3, with the CP and trace-preserving conventions from section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extra auxiliary Nat cases with a zero size have a zero auxiliary map space, hence only the zero tensor. All positive auxiliary sizes are included.",
+      "clause": "qsc",
+      "conclusion": "The first implication gives a CPTP image. The second gives a CP image under the candidate tensored with the identity of the auxiliary channel span.",
+      "definitions": "IsQSC evaluates CP after lifting the tensor of inclusion maps to a linear map on the product matrix algebras using kronLift.",
+      "dependencies": "The tensor order uses the complex-linear inclusions from the two SCPTP submodules and the transport of tensor maps to product index types.",
+      "hypotheses": "The candidate is a complex-linear map between spans. The second implication assumes the lifted input tensor is CP.",
+      "nonvacuity": "The identity on each channel span satisfies both tests, and a one-dimensional auxiliary input can already give nontrivial matrix amplifications.",
+      "quantifiers": "For every member of the input channel span, Lean checks CPTP preservation. It checks the tensor condition for all auxiliary sizes and all tensors of the two spans.",
+      "scope_and_credit": "The two conditions belong to Daly’s definition 3.4 on page 5, using the interpretation of the tensor space from remark 3.3 on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unamplified CP test is explicit. Zero auxiliary sizes yield zero tensors, so the additional Nat cases impose no substantive condition.",
+      "clause": "full-superchannel",
+      "conclusion": "The respective output is CP, amplified CP, or TP. The last condition asserts trace preservation of S applied to a trace-preserving input map.",
+      "definitions": "IsQuantumSuperchannel is the conjunction of CP preservation, its amplified version, and preservation of the predicate of ordinary trace preservation.",
+      "dependencies": "Uses the same map-level IsCP and kronLift as the span definition, with the full matrix-map tensor space in the amplified condition.",
+      "hypotheses": "Each of its three implications assumes the corresponding CP or TP predicate of the specific map or lifted tensor being tested.",
+      "nonvacuity": "The identity on a full space of matrix maps satisfies all three implications and has a restriction to the corresponding channel span.",
+      "quantifiers": "The CP and TP tests range over all full-space input maps. The complete CP test ranges over all auxiliary sizes and all full-space tensors.",
+      "scope_and_credit": "This is Daly’s remark 3.7 on page 6. The TP test acts on linear maps supplied as inputs to S, distinct from the Choi-coordinate TP issue in section 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source permits a singleton extension set and dimensions equal to one. The definition makes no multiplicity or strict convexity assumption.",
+      "clause": "extension-fiber",
+      "conclusion": "Both the minimization and the extremality test refer to this same set of extensions for the same Gamma.",
+      "definitions": "extensions takes a fixed span map Gamma and uses the coercions from submodule elements to matrix maps to state equality of values.",
+      "dependencies": "The equality uses the full matrix-map codomain and preserves the same input and output dimensions as Gamma.",
+      "hypotheses": "A member satisfies all three full-space superchannel properties and the equality on the entire input span.",
+      "nonvacuity": "Daly’s theorem 3.8 supplies at least one full-space extension of a QSC, and remark 3.9 exhibits a QSC with distinct extensions.",
+      "quantifiers": "The set contains every full-space quantum superchannel whose value agrees with Gamma at every element of the input span.",
+      "scope_and_credit": "Daly’s theorem 3.8, remark 4.1 and remark 4.5 identify this extension set and its fixed restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Input-first ordering holds when either dimension equals one, with the single index carried along until the relevant factor is removed.",
+      "clause": "choi-coordinates",
+      "conclusion": "induced composes the first inverse Choi map, S, and the second Choi map in that order, producing a linear map of matrix algebras.",
+      "definitions": "The Choi construction is the block matrix with block L evaluated on the input matrix unit. The isomorphism inverse sums those blocks against the input entries.",
+      "dependencies": "Uses Matrix.single for matrix units, the expansion of a matrix in those units for the inverse, and complex linear-map composition.",
+      "hypotheses": "The induced map is defined for a linear S on the full matrix-map space, so both Choi isomorphisms have the required full domain.",
+      "nonvacuity": "The displayed inverses are supplied on the full matrix-map spaces and the full block matrix algebras of the corresponding dimensions.",
+      "quantifiers": "Each Choi entry is determined by a pair of input basis indices and a pair of output indices. A corresponding isomorphism is used for each side of S.",
+      "scope_and_credit": "Daly gives the block convention in section 2 on page 3, the conjugation order after definition 3.4 and the full-space isomorphism in theorem 3.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A size-one output factor contributes a single summand to the partial trace. Swapping the order of the two finite output sums preserves the reduced matrix.",
+      "clause": "reduced-rank",
+      "conclusion": "The rank of the remaining matrix is the auxiliary dimension e specified after the realization formula on page 10.",
+      "definitions": "The input-first Choi matrix of induced S is reindexed from ((d1,r1),(d2,r2)) to ((d1,d2),(r1,r2)). The paired partial trace retains the two input factors.",
+      "dependencies": "Uses choi and induced, the product permutation on both matrix axes, the unnormalized partial trace and ordinary matrix rank.",
+      "hypotheses": "The objective applies to the full-space extension so that its induced linear map has an ordinary Choi matrix.",
+      "nonvacuity": "Theorem 3.8 gives a nonempty set of admissible extensions, and the resulting natural-number ranks have an attained least value.",
+      "quantifiers": "The objective is a natural number attached to each admissible S. The trace sums over all pairs of first and second channel output indices.",
+      "scope_and_credit": "This objective is the reduced Choi rank in Daly’s section 4 on page 10, with the traced factors explicitly identified on page 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound permits rank ties and allows one-dimensional carriers. In a singleton extension set its sole member is extreme.",
+      "clause": "minimizer-extremality",
+      "conclusion": "The conclusion places S among the extreme points of all extensions of Gamma. A minimizing S outside those extreme points refutes this implication.",
+      "definitions": "The premise e S ≤ e G for all competitors means S attains the minimum. extremePoints ℝ tests real convex combinations of full extensions.",
+      "dependencies": "Uses IsQSC, extensions, the source’s rank function e and real extremePoints on the space of complex-linear maps.",
+      "hypotheses": "The premises require valid positive dimensions, the QSC predicate, the extension membership of S, and its global minimum-rank comparison.",
+      "nonvacuity": "Daly’s extension theorem and the least-value property of natural ranks yield a minimizer for each QSC in the source. The Lean target retains the conditional form.",
+      "quantifiers": "For all four positive dimensions and every QSC Gamma, the implication applies to every S in extensions Gamma and compares its rank with every G in that same set.",
+      "scope_and_credit": "Daly poses the universal question in remark 4.1. The existential reading of section 5 has a separate scope. The fixed TrureTuring result supplies the universal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4c8a804ab7ef17cd499a7f4d3fc50f33898f485efb62d0786d3a58fbb64fe34",
+  "repository": "lean4human/L4H-20261209-215116-C6CA-DalySuperchannelMinimalExtensionExtremality",
+  "reviewer_operation": "site-review-mOG__iJg24TRZZZRdwJx3mXt6Sxcl4znF9O2AnnZRh4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the four positive dimensions, complex CPTP spans, the two QSC tests, all three full-space preservation conditions, equality on the channel span, the Choi maps and composition, the two output traces and rank, and the full minimizer-to-real-extreme-point implication. Daly states the general question in remark 4.1 after an example and leaves it open in the cited preprint. The separate existence reading on page 14, the Kraus criterion and the unitary case have their own scopes.",
+  "source_digest": "c1f72311a9f60c54cca2ac5fda39a2cae2026deab9e908c16cc129fe46efa92b",
+  "target_id": "proposition"
+}
