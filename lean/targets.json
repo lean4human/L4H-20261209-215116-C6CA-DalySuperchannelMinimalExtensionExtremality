@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215116-C6CA-DalySuperchannelMinimalExtensionExtremality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d_1,r_1,d_2,r_2$ be positive integers and write $M_d$ for the complex $d\\times d$ matrices. Let $\\Gamma$ be a quantum superchannel (QSC) from $\\operatorname{SCPTP}(d_1,r_1)$ to $\\operatorname{SCPTP}(d_2,r_2)$ in the sense of Definition 3.4. Here $\\operatorname{SCPTP}(d,r)$ is the complex linear span of the completely positive trace-preserving maps $M_d\\to M_r$.\n\nLet $\\mathcal E(\\Gamma)$ be the set of quantum superchannels $S\\colon L(M_{d_1},M_{r_1})\\to L(M_{d_2},M_{r_2})$ in the sense of Remark 3.7 whose restriction to the input channel span equals $\\Gamma$. For a linear map $L$ on matrix algebras, let $C_L=(L(E_{ij}))_{i,j}$ denote its input-first Choi matrix, where $E_{ij}$ are the input matrix units. Let $R_i$ be the corresponding Choi isomorphism on $L(M_{d_i},M_{r_i})$, and put $\\widetilde S=R_2\\circ S\\circ R_1^{-1}$. For each $S\\in\\mathcal E(\\Gamma)$ define\n$$e(S)=\\operatorname{rank}\\!\\left(\\operatorname{Tr}_{r_1}\\operatorname{Tr}_{r_2} C_{\\widetilde S}\\right),$$\nwhere the partial traces remove the two output factors of dimensions $r_1$ and $r_2$.\n\nIf $S\\in\\mathcal E(\\Gamma)$ satisfies $e(S)\\le e(G)$ for every $G\\in\\mathcal E(\\Gamma)$, must $S$ be an extreme point of $\\mathcal E(\\Gamma)$ for real convex combinations?",
+          "title": "Daly’s Remark 4.1 on extreme points among minimum-rank superchannel extensions",
+          "value": "The rank measures the auxiliary dimension in the paper’s pre- and post-processing realization. The question asks whether minimizing this dimension forces extremality within the full set of extensions of a fixed QSC."
+        },
+        "zh": {
+          "statement": "设 $d_1,r_1,d_2,r_2$ 为正整数，以 $M_d$ 表示复数域上的 $d\\times d$ 矩阵空间。令 $\\Gamma$ 是定义 3.4 中从 $\\operatorname{SCPTP}(d_1,r_1)$ 到 $\\operatorname{SCPTP}(d_2,r_2)$ 的量子超信道（QSC）。这里 $\\operatorname{SCPTP}(d,r)$ 是所有从 $M_d$ 到 $M_r$ 的完全正且保迹的线性映射的复线性张成空间。\n\n令 $\\mathcal E(\\Gamma)$ 为注 3.7 意义下所有满足下列条件的量子超信道 $S\\colon L(M_{d_1},M_{r_1})\\to L(M_{d_2},M_{r_2})$ 所成的集合：$S$ 在输入信道的张成空间上的限制等于 $\\Gamma$。对矩阵代数之间的线性映射 $L$，用 $C_L=(L(E_{ij}))_{i,j}$ 表示其输入指标在前的 Choi 矩阵，其中 $E_{ij}$ 是输入矩阵单位。令 $R_i$ 为 $L(M_{d_i},M_{r_i})$ 上相应的 Choi 同构，并记 $\\widetilde S=R_2\\circ S\\circ R_1^{-1}$。对每个 $S\\in\\mathcal E(\\Gamma)$ 定义\n$$e(S)=\\operatorname{rank}\\!\\left(\\operatorname{Tr}_{r_1}\\operatorname{Tr}_{r_2} C_{\\widetilde S}\\right),$$\n其中偏迹消去维数分别为 $r_1$ 和 $r_2$ 的两个输出因子。\n\n若 $S\\in\\mathcal E(\\Gamma)$ 满足对所有 $G\\in\\mathcal E(\\Gamma)$ 均有 $e(S)\\le e(G)$，那么 $S$ 是否必为 $\\mathcal E(\\Gamma)$ 关于实数凸组合的极点？",
+          "title": "Daly 注 4.1：秩最小的超信道扩张是否都是极点",
+          "value": "这个秩给出原文预处理与后处理实现中的辅助维数。问题问的是，在同一 QSC 的全体扩张中，达到最小辅助维数是否必然意味着该扩张是极点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pádraig C. Daly"
+        ],
+        "locator": "arXiv:2210.00370v1, §4, Remark 4.1, printed and PDF p. 11.",
+        "path": "README.md",
+        "prior_credit": "Daly poses the general question in Remark 4.1 following an example in which the minimizers are extreme. The fixed TrureTuring declaration DalySuperchannelMinimalExtension.result refutes the universal assertion using a QSC for which all four dimensions equal two.",
+        "revision": "f9c6340383b2392d2bf51297a330104df9d36a66",
+        "sha256": "c1f72311a9f60c54cca2ac5fda39a2cae2026deab9e908c16cc129fe46efa92b"
+      },
+      "state": "preparing",
+      "target_digest": "1af9dd6675246f7f217eb3968c40b44a79e24710ee16969c7589100f9d3b6547"
+    }
+  }
 }
