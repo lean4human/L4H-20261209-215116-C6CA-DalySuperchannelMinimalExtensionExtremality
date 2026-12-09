@@ -24,6 +24,30 @@
           "value": "这个秩给出原文预处理与后处理实现中的辅助维数。问题问的是，在同一 QSC 的全体扩张中，达到最小辅助维数是否必然意味着该扩张是极点。"
         }
       },
+      "review": {
+        "boundary_cases": "The four main dimensions start at one. Zero auxiliary sizes contribute trivial tests, and rank ties satisfy the weak comparison in both the text and Lean.",
+        "correspondence": {
+          "conclusion": "Every extension meeting the minimization premise is an extreme point under real convex combinations of extensions of the fixed QSC.",
+          "correspondence": "wishpool_target_prop binds all dimensions, all QSCs, and each minimizing S. Its supporting definitions identify the restriction, Choi conjugation, partial trace, and real extremePoints.",
+          "definitions": "Sections 2–4 give the input-first Choi convention, the CPTP span, tensor CP tests, full superchannel conditions, and the rank after tracing the two output factors.",
+          "hypotheses": "Four positive matrix dimensions, a QSC on the two channel spans, a full superchannel extension with the given restriction, and comparison with every extension in the same set.",
+          "reviewer": "site-review-mOG__iJg24TRZZZRdwJx3mXt6Sxcl4znF9O2AnnZRh4",
+          "scope": "The fixed proposition is the universal question on page 11. The possible existence of some extreme minimizer is a separate reading of the conclusion on page 14.",
+          "source_statement": "Daly’s remark 4.1 asks whether every extension attaining the least e for a fixed QSC is an extreme point of the convex set of full extensions."
+        },
+        "dependencies": "The correspondence uses section 2, definitions 3.1 and 3.4, remarks 3.3 and 3.7, theorem 3.8 and the rank formula in section 4.",
+        "domains": "The source uses finite complex matrix algebras for input and output and real coefficients for convex combinations. Lean uses Matrix (Fin n) (Fin n) ℂ and extremePoints ℝ.",
+        "evidence": {
+          "audit_sha256": "e8d8d8efa4a4cad6cfc95f297a6bf195b7881dd49ea8451de296bbcab1b92f4c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f4c8a804ab7ef17cd499a7f4d3fc50f33898f485efb62d0786d3a58fbb64fe34"
+        },
+        "nonvacuity": "Theorem 3.8 gives a full-space extension, and a nonempty set of natural ranks has an attained minimum. Remark 3.9 also supplies distinct extensions of one QSC.",
+        "preparer": "site-publication-f9c6340383b2392d2bf51297a330104df9d36a66",
+        "reviewer": "site-review-mOG__iJg24TRZZZRdwJx3mXt6Sxcl4znF9O2AnnZRh4",
+        "source_sha256": "c1f72311a9f60c54cca2ac5fda39a2cae2026deab9e908c16cc129fe46efa92b",
+        "target_digest": "1af9dd6675246f7f217eb3968c40b44a79e24710ee16969c7589100f9d3b6547"
+      },
       "source": {
         "authors": [
           "Pádraig C. Daly"
@@ -34,7 +58,7 @@
         "revision": "f9c6340383b2392d2bf51297a330104df9d36a66",
         "sha256": "c1f72311a9f60c54cca2ac5fda39a2cae2026deab9e908c16cc129fe46efa92b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1af9dd6675246f7f217eb3968c40b44a79e24710ee16969c7589100f9d3b6547"
     }
   }
